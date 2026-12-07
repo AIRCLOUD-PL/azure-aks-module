@@ -5,7 +5,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.0"
+      version = "~> 5.0"
     }
   }
 }
@@ -20,45 +20,69 @@ resource "azurerm_resource_group" "test" {
   location = var.location
 }
 
+# Minimal networking required by the module
+resource "azurerm_virtual_network" "test" {
+  name                = "${var.resource_group_name}-vnet"
+  location            = azurerm_resource_group.test.location
+  resource_group_name = azurerm_resource_group.test.name
+  address_space       = ["10.1.0.0/16"]
+}
+
+resource "azurerm_subnet" "test" {
+  name                 = "aks-subnet"
+  resource_group_name  = azurerm_resource_group.test.name
+  virtual_network_name = azurerm_virtual_network.test.name
+  address_prefixes     = ["10.1.1.0/24"]
+}
+
 # Use the AKS module
 module "aks" {
-  source = "../"
+  source = "../../"
 
-  cluster_name        = var.cluster_name
-  location            = var.location
+  environment         = var.environment
+  location            = azurerm_resource_group.test.location
+  location_short      = var.location_short
   resource_group_name = azurerm_resource_group.test.name
+  resource_group_id   = azurerm_resource_group.test.id
   dns_prefix          = var.dns_prefix
   kubernetes_version  = var.kubernetes_version
 
-  node_pools = var.node_pools
+  vnet_id        = azurerm_virtual_network.test.id
+  vnet_subnet_id = azurerm_subnet.test.id
 
   enable_private_cluster = var.enable_private_cluster
-  network_plugin         = var.network_plugin
-  network_policy         = var.network_policy
   sku_tier               = var.sku_tier
-  enable_rbac            = var.enable_rbac
-  azure_policy_enabled   = var.azure_policy_enabled
 }
 
 # Variables
-variable "cluster_name" {
-  description = "Name of the AKS cluster"
+variable "environment" {
+  description = "Environment name (dev, test, prod, etc.)"
   type        = string
+  default     = "dev"
 }
 
 variable "location" {
   description = "Location for resources"
   type        = string
+  default     = "westeurope"
+}
+
+variable "location_short" {
+  description = "Short name for the location (e.g., 'weu' for West Europe)"
+  type        = string
+  default     = "weu"
 }
 
 variable "resource_group_name" {
   description = "Name of the resource group"
   type        = string
+  default     = "example-aks-rg"
 }
 
 variable "dns_prefix" {
   description = "DNS prefix for the cluster"
   type        = string
+  default     = "example-aks"
 }
 
 variable "kubernetes_version" {
@@ -67,53 +91,23 @@ variable "kubernetes_version" {
   default     = "1.28.0"
 }
 
-variable "node_pools" {
-  description = "Node pools configuration"
-  type        = any
-  default     = {}
-}
-
 variable "enable_private_cluster" {
   description = "Enable private cluster"
   type        = bool
   default     = true
 }
 
-variable "network_plugin" {
-  description = "Network plugin"
-  type        = string
-  default     = "azure"
-}
-
-variable "network_policy" {
-  description = "Network policy"
-  type        = string
-  default     = "azure"
-}
-
 variable "sku_tier" {
   description = "SKU tier"
   type        = string
-  default     = "Standard"
-}
-
-variable "enable_rbac" {
-  description = "Enable RBAC"
-  type        = bool
-  default     = true
-}
-
-variable "azure_policy_enabled" {
-  description = "Enable Azure Policy"
-  type        = bool
-  default     = true
+  default     = "Free"
 }
 
 # Outputs
 output "cluster_name" {
-  value = module.aks.cluster_name
+  value = module.aks.aks_cluster_name
 }
 
 output "cluster_id" {
-  value = module.aks.cluster_id
+  value = module.aks.aks_cluster_id
 }

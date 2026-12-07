@@ -4,7 +4,7 @@
 
 # azure-aks-module
 
-**Azure Kubernetes Service (AKS) Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure Kubernetes Service (AKS) Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-aks-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-aks-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -69,7 +69,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "aks" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-aks-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-aks-module.git?ref=v2.0.0"
 
   # required inputs
   environment         = "..."
@@ -87,7 +87,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "aks" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-aks-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-aks-module.git?ref=v2.0.0"
 
   # Required
   resource_group_name = "rg-aks-prod"
@@ -126,7 +126,7 @@ module "aks" {
 
 ```hcl
 module "aks_advanced" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-aks-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-aks-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-aks-advanced"
   location           = "West Europe"
@@ -308,7 +308,7 @@ This module is licensed under the MIT License. See [LICENSE](LICENSE) for detail
 
 ```hcl
 module "aks" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-aks-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-aks-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-aks-basic"
   location            = "East US"
@@ -354,7 +354,7 @@ module "aks" {
 
 ```hcl
 module "aks_enterprise" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-aks-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-aks-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-aks-enterprise"
   location            = "East US"
@@ -521,15 +521,15 @@ This module is licensed under the MIT License.
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 5.16.0 |
 
 ## Modules
 
@@ -538,7 +538,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_kubernetes_cluster.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster) | resource |
 | [azurerm_kubernetes_cluster_node_pool.additional](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster_node_pool) | resource |
 | [azurerm_log_analytics_workspace.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/log_analytics_workspace) | resource |
@@ -578,7 +578,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_aad_admin_group_object_ids"></a> [aad\_admin\_group\_object\_ids](#input\_aad\_admin\_group\_object\_ids) | List of Azure AD group object IDs for cluster admins | `list(string)` | `[]` | no |
 | <a name="input_additional_node_pools"></a> [additional\_node\_pools](#input\_additional\_node\_pools) | Map of additional node pools to create | <pre>map(object({<br/>    name                = string<br/>    vm_size             = string<br/>    node_count          = number<br/>    min_count           = optional(number, 1)<br/>    max_count           = optional(number, 10)<br/>    enable_auto_scaling = optional(bool, true)<br/>    os_disk_size_gb     = optional(number, 128)<br/>    os_disk_type        = optional(string, "Managed")<br/>    vnet_subnet_id      = optional(string)<br/>    max_pods            = optional(number, 110)<br/>    node_labels         = optional(map(string), {})<br/>    node_taints         = optional(list(string), [])<br/>    tags                = optional(map(string), {})<br/>  }))</pre> | `{}` | no |
 | <a name="input_additional_tags"></a> [additional\_tags](#input\_additional\_tags) | Additional tags to add to resources | `map(string)` | `{}` | no |
@@ -665,7 +665,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_aks_aad_rbac_enabled"></a> [aks\_aad\_rbac\_enabled](#output\_aks\_aad\_rbac\_enabled) | Whether Azure AD RBAC is enabled |
 | <a name="output_aks_additional_node_pools"></a> [aks\_additional\_node\_pools](#output\_aks\_additional\_node\_pools) | Map of additional node pools created |
 | <a name="output_aks_api_server_authorized_ip_ranges"></a> [aks\_api\_server\_authorized\_ip\_ranges](#output\_aks\_api\_server\_authorized\_ip\_ranges) | The authorized IP ranges for API server access |

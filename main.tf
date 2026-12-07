@@ -181,6 +181,12 @@ resource "azurerm_kubernetes_cluster" "this" {
     }
   }
 
+  # Node provisioning profile (required as of azurerm ~> 5.0; "Manual" preserves
+  # the pre-5.0 behaviour of manually managed node pools, i.e. no Node Auto Provisioning / Karpenter)
+  node_provisioning_profile {
+    mode = "Manual"
+  }
+
   # OIDC issuer
   oidc_issuer_enabled = var.enable_oidc_issuer
 
@@ -313,11 +319,10 @@ resource "azurerm_monitor_diagnostic_setting" "aks" {
     }
   }
 
-  dynamic "metric" {
+  dynamic "enabled_metric" {
     for_each = var.diagnostic_metrics
     content {
-      category = metric.value
-      enabled  = true
+      category = enabled_metric.value
     }
   }
 }
